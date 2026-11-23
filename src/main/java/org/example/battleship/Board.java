@@ -13,11 +13,14 @@ public final class Board {
     private final List<Ship> ships = new ArrayList<>();
     private final Set<Cell> forbidden = new HashSet<>();
 
+    private final Set<Cell> shots = new HashSet<>();
+    private final Set<Cell> hits = new HashSet<>();
+
     /** Ставит корабль; бросает {@link InvalidPlacementException} при выходе за поле или касании уже стоящего корабля. */
     public void place(Ship ship) {
         List<Cell> cells = ship.cells();
         for (Cell cell : cells) {
-            if (cell.x() < 0 || cell.x() >= SIZE || cell.y() < 0 || cell.y() >= SIZE) {
+            if (outOfBounds(cell)) {
                 throw new InvalidPlacementException("Корабль вне поля: " + cells);
             }
             if (forbidden.contains(cell)) {
@@ -37,5 +40,31 @@ public final class Board {
     /** Корабли в порядке расстановки; список неизменяемый. */
     public List<Ship> ships() {
         return List.copyOf(ships);
+    }
+
+    /** Выстрел по клетке; вне поля или повторный — {@link InvalidShotException}. */
+    public ShotResult shoot(Cell cell) {
+        if (outOfBounds(cell)) {
+            throw new InvalidShotException("Выстрел вне поля: " + cell);
+        }
+        if (!shots.add(cell)) {
+            throw new InvalidShotException("Повторный выстрел: " + cell);
+        }
+        for (Ship ship : ships) {
+            if (ship.cells().contains(cell)) {
+                hits.add(cell);
+                return hits.containsAll(ship.cells()) ? ShotResult.SUNK : ShotResult.HIT;
+            }
+        }
+        return ShotResult.MISS;
+    }
+
+    /** Все корабли потоплены; пустое поле потопленным не считается. */
+    public boolean allSunk() {
+        return !ships.isEmpty() && ships.stream().allMatch(ship -> hits.containsAll(ship.cells()));
+    }
+
+    private static boolean outOfBounds(Cell cell) {
+        return cell.x() < 0 || cell.x() >= SIZE || cell.y() < 0 || cell.y() >= SIZE;
     }
 }

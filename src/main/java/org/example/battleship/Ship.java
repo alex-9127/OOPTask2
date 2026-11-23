@@ -10,8 +10,8 @@ public record Ship(Cell start, int length, Orientation orientation) {
     public static final int MAX_LENGTH = 4;
 
     public Ship {
-        Objects.requireNonNull(start, "start");
-        Objects.requireNonNull(orientation, "orientation");
+        Objects.requireNonNull(start, "Начальная клетка не задана");
+        Objects.requireNonNull(orientation, "Ориентация не задана");
         if (length < MIN_LENGTH || length > MAX_LENGTH) {
             throw new IllegalArgumentException(
                     "Длина корабля должна быть от " + MIN_LENGTH + " до " + MAX_LENGTH + ": " + length);
