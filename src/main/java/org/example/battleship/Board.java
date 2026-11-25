@@ -8,6 +8,7 @@ import java.util.Set;
 /** Поле 10×10 одного игрока: хранит корабли, запрещает выход за границы и касания кораблей. */
 public final class Board {
 
+    /** Сторона квадратного поля. */
     public static final int SIZE = 10;
 
     private final List<Ship> ships = new ArrayList<>();
@@ -64,7 +65,8 @@ public final class Board {
         return !ships.isEmpty() && ships.stream().allMatch(ship -> hits.containsAll(ship.cells()));
     }
 
-    private static boolean outOfBounds(Cell cell) {
+    /** Клетка вне границ поля. */
+    public static boolean outOfBounds(Cell cell) {
         return cell.x() < 0 || cell.x() >= SIZE || cell.y() < 0 || cell.y() >= SIZE;
     }
 }
