@@ -5,6 +5,7 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -79,5 +80,15 @@ class BoardTest {
         assertEquals(List.of(first), board.ships());
         board.place(new Ship(new Cell(2, 2), 1, Orientation.HORIZONTAL));
         assertEquals(2, board.ships().size());
+    }
+
+    @Test
+    void canPlaceChecksRulesWithoutMutating() {
+        assertTrue(board.canPlace(new Ship(new Cell(0, 0), 4, Orientation.HORIZONTAL)));
+        assertFalse(board.canPlace(new Ship(new Cell(7, 0), 4, Orientation.HORIZONTAL)));
+        board.place(new Ship(new Cell(2, 2), 1, Orientation.HORIZONTAL));
+        assertFalse(board.canPlace(new Ship(new Cell(3, 3), 1, Orientation.HORIZONTAL)));
+        assertTrue(board.canPlace(new Ship(new Cell(5, 5), 1, Orientation.HORIZONTAL)));
+        assertEquals(1, board.ships().size());
     }
 }

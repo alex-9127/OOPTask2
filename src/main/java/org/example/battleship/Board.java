@@ -38,6 +38,16 @@ public final class Board {
         }
     }
 
+    /** Можно ли поставить корабль: все клетки в границах и без касания уже стоящих кораблей. */
+    public boolean canPlace(Ship ship) {
+        for (Cell cell : ship.cells()) {
+            if (outOfBounds(cell) || forbidden.contains(cell)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     /** Корабли в порядке расстановки; список неизменяемый. */
     public List<Ship> ships() {
         return List.copyOf(ships);
