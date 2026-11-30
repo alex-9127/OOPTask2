@@ -7,5 +7,7 @@ public enum ShotResult {
     /** Попадание. */
     HIT,
     /** Корабль потоплен. */
-    SUNK
+    SUNK,
+    /** Сработала мина. */
+    MINE
 }

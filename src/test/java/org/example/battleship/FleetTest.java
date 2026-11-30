@@ -68,4 +68,25 @@ class FleetTest {
             }
         }
     }
+
+    @ParameterizedTest
+    @ValueSource(longs = {0, 1, 2, 3, 7, 42, 123, 999, 2026, 31337})
+    void placesThreeMinesOnEmptyCells(long seed) {
+        Board board = new Board();
+        Fleet.placeRandom(board, new Random(seed));
+        assertEquals(Fleet.MINES, board.mines().size());
+        for (Cell mine : board.mines()) {
+            assertFalse(Board.outOfBounds(mine));
+            assertFalse(board.isShipCell(mine));
+        }
+    }
+
+    @ParameterizedTest
+    @ValueSource(longs = {0, 1, 2, 3, 7, 42, 123, 999, 2026, 31337})
+    void placesExactlyOneSubmarine(long seed) {
+        Board board = new Board();
+        Fleet.placeRandom(board, new Random(seed));
+        assertEquals(1, board.ships().stream().filter(Ship::submarine).count());
+        assertEquals(1, board.submarine().length());
+    }
 }

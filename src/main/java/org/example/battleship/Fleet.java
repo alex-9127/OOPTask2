@@ -10,6 +10,9 @@ public final class Fleet {
     /** Классический состав флота: длины кораблей (1×4, 2×3, 3×2, 4×1). */
     public static final List<Integer> STANDARD = List.of(4, 3, 3, 2, 2, 2, 1, 1, 1, 1);
 
+    /** Количество мин на игрока. */
+    public static final int MINES = 3;
+
     private static final int MAX_ATTEMPTS = 1000;
 
     private Fleet() {
@@ -24,6 +27,19 @@ public final class Fleet {
     public static void placeRandom(Board board, Random random) {
         for (Ship ship : randomFleet(random)) {
             board.place(ship);
+        }
+        placeMines(board, random);
+    }
+
+    private static void placeMines(Board board, Random random) {
+        for (int i = 0; i < MINES; i++) {
+            for (int attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+                Cell cell = new Cell(random.nextInt(Board.SIZE), random.nextInt(Board.SIZE));
+                if (board.canPlaceMine(cell)) {
+                    board.placeMine(cell);
+                    break;
+                }
+            }
         }
     }
 
@@ -40,10 +56,23 @@ public final class Fleet {
                 ships.add(ship);
             }
             if (ships.size() == STANDARD.size()) {
-                return ships;
+                return withSubmarine(ships, random);
             }
         }
         throw new IllegalStateException("Не удалось расставить флот");
+    }
+
+    private static List<Ship> withSubmarine(List<Ship> ships, Random random) {
+        List<Integer> singleDeck = new ArrayList<>();
+        for (int i = 0; i < ships.size(); i++) {
+            if (ships.get(i).length() == 1) {
+                singleDeck.add(i);
+            }
+        }
+        int index = singleDeck.get(random.nextInt(singleDeck.size()));
+        Ship ship = ships.get(index);
+        ships.set(index, new Ship(ship.start(), 1, ship.orientation(), true));
+        return ships;
     }
 
     private static Ship randomShip(Board trial, int length, Random random) {
