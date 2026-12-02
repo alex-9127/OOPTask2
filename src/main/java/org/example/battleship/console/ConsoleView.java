@@ -1,0 +1,74 @@
+package org.example.battleship.console;
+
+import org.example.battleship.Board;
+import org.example.battleship.Game;
+import org.example.battleship.OpponentView;
+import org.example.battleship.ShotResult;
+
+/** Слой вывода: печать состояния партии и сообщений. */
+public final class ConsoleView {
+
+    /** Печатает, чья сторона сейчас ходит. */
+    public void printTurn(Game.Player player) {
+        System.out.println("Ход игрока " + (player == Game.Player.FIRST ? 1 : 2));
+    }
+
+    /** Печатает знание игрока о поле противника. */
+    public void printView(OpponentView view) {
+        System.out.println("+----------+");
+        for (int y = 0; y < Board.SIZE; y++) {
+            System.out.print("|");
+            for (int x = 0; x < Board.SIZE; x++) {
+                switch (view.getShotResult(x, y)) {
+                    case null:
+                        System.out.print(" ");
+                        break;
+                    case MISS:
+                        System.out.print(".");
+                        break;
+                    case HIT:
+                        System.out.print("X");
+                        break;
+                    case SUNK:
+                        System.out.print("@");
+                        break;
+                    case MINE:
+                        System.out.print("*");
+                        break;
+                }
+            }
+            System.out.println("|");
+        }
+        System.out.println("+----------+");
+    }
+
+    /** Печатает результат выстрела. */
+    public void printResult(ShotResult result) {
+        switch (result) {
+            case MISS:
+                System.out.println("Мимо! Ваш выстрел ничего не обнаружил");
+                break;
+            case HIT:
+                System.out.println("Один из кораблей потерпел урон!");
+                break;
+            case SUNK:
+                System.out.println("Этот корабль потоплен!");
+                break;
+            case MINE:
+                System.out.println("Сработала мина - вы почувствовали, как на вашем поле разорвались снаряды");
+                break;
+        }
+    }
+
+    /** Печатает сообщение об ошибке хода. */
+    public void printError(String message) {
+        System.out.println(message);
+    }
+
+    /** Печатает победителя партии. */
+    public void printWinner(Game.Player winner) {
+        System.out.println(
+                "Поздравляем игрока " + (winner == Game.Player.FIRST ? 1 : 2) + " с победой!!"
+        );
+    }
+}
