@@ -73,7 +73,9 @@ public final class Game {
                 continue;
             }
             if (target.defuseMine(cell)) {
-                view.shoot(cell, ShotResult.MISS);
+                view.shoot(cell, target.shoot(cell));
+            } else {
+                view.shoot(cell, ShotResult.NO_MINE);
             }
         }
         current = current.opponent();

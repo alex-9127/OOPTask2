@@ -23,7 +23,7 @@ class GameSweepTest {
         Game game = game();
         game.sweep(new Cell(5, 5));
         for (Cell cell : new Cell[]{new Cell(5, 5), new Cell(6, 5), new Cell(4, 5), new Cell(5, 6), new Cell(5, 4)}) {
-            assertEquals(ShotResult.MISS, game.view(Player.FIRST).getShotResult(cell.x(), cell.y()));
+            assertEquals(ShotResult.NO_MINE, game.view(Player.FIRST).getShotResult(cell.x(), cell.y()));
         }
         assertEquals(Player.SECOND, game.currentPlayer());
     }
@@ -39,10 +39,10 @@ class GameSweepTest {
     }
 
     @Test
-    void sweepRevealsShipWithoutSinking() {
+    void sweepDoesNotRevealShip() {
         Game game = game();
         game.sweep(new Cell(9, 9));
-        assertEquals(ShotResult.HIT, game.view(Player.FIRST).getShotResult(9, 9));
+        assertEquals(ShotResult.NO_MINE, game.view(Player.FIRST).getShotResult(9, 9));
         assertFalse(game.isOver());
     }
 
@@ -50,9 +50,9 @@ class GameSweepTest {
     void sweepClipsAtBoardEdge() {
         Game game = game();
         game.sweep(new Cell(0, 0));
-        assertEquals(ShotResult.MISS, game.view(Player.FIRST).getShotResult(0, 0));
-        assertEquals(ShotResult.MISS, game.view(Player.FIRST).getShotResult(1, 0));
-        assertEquals(ShotResult.MISS, game.view(Player.FIRST).getShotResult(0, 1));
+        assertEquals(ShotResult.NO_MINE, game.view(Player.FIRST).getShotResult(0, 0));
+        assertEquals(ShotResult.NO_MINE, game.view(Player.FIRST).getShotResult(1, 0));
+        assertEquals(ShotResult.NO_MINE, game.view(Player.FIRST).getShotResult(0, 1));
         assertFalse(game.view(Player.FIRST).didShot(new Cell(-1, 0)));
     }
 

@@ -31,6 +31,7 @@ public final class ConsoleView {
         for (int x = 0; x < Board.SIZE; x++) {
             switch (view.getShotResult(x, y)) {
                 case null:
+                case NO_MINE:
                     System.out.print(" ");
                     break;
                 case MISS:

@@ -82,8 +82,8 @@ class OpponentViewTest {
         fire(2, 2);
         fire(3, 2);
         fire(4, 2);
-        assertEquals(ShotResult.HIT, at(2, 2));
-        assertEquals(ShotResult.HIT, at(3, 2));
+        assertEquals(ShotResult.SUNK, at(2, 2));
+        assertEquals(ShotResult.SUNK, at(3, 2));
         assertEquals(ShotResult.SUNK, at(4, 2));
     }
 
