@@ -14,32 +14,40 @@ public final class ConsoleView {
     }
 
     /** Печатает знание игрока о поле противника. */
-    public void printView(OpponentView view) {
-        System.out.println("+----------+");
+    public void printView(OpponentView view1, OpponentView view2) {
+        System.out.println("  0 1 2 3 4 5 6 7 8 9        0 1 2 3 4 5 6 7 8 9 ");
+        System.out.println(" +-------------------+      +-------------------+");
         for (int y = 0; y < Board.SIZE; y++) {
-            System.out.print("|");
-            for (int x = 0; x < Board.SIZE; x++) {
-                switch (view.getShotResult(x, y)) {
-                    case null:
-                        System.out.print(" ");
-                        break;
-                    case MISS:
-                        System.out.print(".");
-                        break;
-                    case HIT:
-                        System.out.print("X");
-                        break;
-                    case SUNK:
-                        System.out.print("@");
-                        break;
-                    case MINE:
-                        System.out.print("*");
-                        break;
-                }
-            }
+            printLine(view1, y);
+            System.out.print("|     ");
+            printLine(view2, y);
             System.out.println("|");
         }
-        System.out.println("+----------+");
+        System.out.println(" +-------------------+      +-------------------+");
+    }
+
+    private void printLine(OpponentView view, int y) {
+        System.out.print(y + "|");
+        for (int x = 0; x < Board.SIZE; x++) {
+            switch (view.getShotResult(x, y)) {
+                case null:
+                    System.out.print(" ");
+                    break;
+                case MISS:
+                    System.out.print(".");
+                    break;
+                case HIT:
+                    System.out.print("X");
+                    break;
+                case SUNK:
+                    System.out.print("@");
+                    break;
+                case MINE:
+                    System.out.print("*");
+                    break;
+            }
+            if (Board.SIZE - x > 1) System.out.print(" ");
+        }
     }
 
     /** Печатает результат выстрела. */

@@ -74,10 +74,6 @@ public final class Game {
             }
             if (target.defuseMine(cell)) {
                 view.shoot(cell, ShotResult.MISS);
-            } else if (target.isShipCell(cell)) {
-                view.shoot(cell, ShotResult.HIT);
-            } else {
-                view.shoot(cell, ShotResult.MISS);
             }
         }
         current = current.opponent();
@@ -116,6 +112,11 @@ public final class Game {
     /** Чья сторона сейчас ходит. */
     public Player currentPlayer() {
         return current;
+    }
+
+    /** Противоположный игрок. */
+    public Player opponentPlayer() {
+        return current == Player.FIRST ? Player.SECOND : Player.FIRST;
     }
 
     /** Знание указанной стороны о поле противника. */

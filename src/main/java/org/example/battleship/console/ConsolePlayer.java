@@ -31,12 +31,8 @@ public final class ConsolePlayer {
     public Cell askCell(String action) {
         while (true) {
             switch (action) {
-                case "shoot" -> {
-                    System.out.println("Введите координаты, куда хотите произвести выстрел:");
-                }
-                case "move" -> {
-                    System.out.println("Введите координаты, куда хотите перенести подлодку:");
-                }
+                case "shoot" -> System.out.println("Введите координаты, куда хотите произвести выстрел:");
+                case "move" -> System.out.println("Введите координаты, куда хотите перенести подлодку:");
                 case "sweep" -> {
                     System.out.println("Введите координаты, которые хотите проверить на мины.");
                     System.out.println("Прибор проверит указанную клетку и 4 соседние по стороне клетки:");

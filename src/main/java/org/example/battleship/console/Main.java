@@ -27,7 +27,7 @@ public final class Main {
         while (!game.isOver()) {
             Game.Player current = game.currentPlayer();
             view.printTurn(current);
-            view.printView(game.view(current));
+            view.printView(game.view(game.opponentPlayer()), game.view(current));
             if (isBot(current, mode)) {
                 botShoot(game, random, view);
             } else {

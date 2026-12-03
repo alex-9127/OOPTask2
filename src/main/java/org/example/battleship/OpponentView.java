@@ -23,22 +23,34 @@ public class OpponentView {
             sunkCells.add(cell);
             for (int x = cell.x() - 1; ; x--) {
                 Cell newCell = new Cell(x, cell.y());
-                if (shotResultMap.get(newCell) == ShotResult.HIT) sunkCells.add(newCell);
+                if (shotResultMap.get(newCell) == ShotResult.HIT) {
+                    sunkCells.add(newCell);
+                    shotResultMap.put(newCell, ShotResult.SUNK);
+                }
                 else break;
             }
             for (int x = cell.x() + 1; ; x++) {
                 Cell newCell = new Cell(x, cell.y());
-                if (shotResultMap.get(newCell) == ShotResult.HIT) sunkCells.add(newCell);
+                if (shotResultMap.get(newCell) == ShotResult.HIT) {
+                    sunkCells.add(newCell);
+                    shotResultMap.put(newCell, ShotResult.SUNK);
+                }
                 else break;
             }
             for (int y = cell.y() - 1; ; y--) {
                 Cell newCell = new Cell(cell.x(), y);
-                if (shotResultMap.get(newCell) == ShotResult.HIT) sunkCells.add(newCell);
+                if (shotResultMap.get(newCell) == ShotResult.HIT) {
+                    sunkCells.add(newCell);
+                    shotResultMap.put(newCell, ShotResult.SUNK);
+                }
                 else break;
             }
             for (int y = cell.y() + 1; ; y++) {
                 Cell newCell = new Cell(cell.x(), y);
-                if (shotResultMap.get(newCell) == ShotResult.HIT) sunkCells.add(newCell);
+                if (shotResultMap.get(newCell) == ShotResult.HIT) {
+                    sunkCells.add(newCell);
+                    shotResultMap.put(newCell, ShotResult.SUNK);
+                }
                 else break;
             }
             for (Cell c : sunkCells) {
