@@ -136,22 +136,37 @@ public final class Game {
         return winner;
     }
 
+    /** Случайная клетка, по которой указанная сторона ещё не стреляла, или null, если таких не осталось. */
+    public Cell randomUnshotCell(Player player) {
+        List<Cell> cells = randomUnshotCells(player, 1);
+        return cells.isEmpty() ? null : cells.get(0);
+    }
+
+    /** Выбор из одного снимка нераскрытых клеток: отметки, появившиеся между выстрелами, не влияют на выбор. */
+    private List<Cell> randomUnshotCells(Player player, int count) {
+        OpponentView view = viewOf(player);
+        List<Cell> unshot = new ArrayList<>();
+        for (int x = 0; x < Board.SIZE; x++) {
+            for (int y = 0; y < Board.SIZE; y++) {
+                Cell cell = new Cell(x, y);
+                if (!view.didShot(cell)) {
+                    unshot.add(cell);
+                }
+            }
+        }
+        List<Cell> picked = new ArrayList<>();
+        for (int i = 0; i < count && !unshot.isEmpty(); i++) {
+            picked.add(unshot.remove(random.nextInt(unshot.size())));
+        }
+        return picked;
+    }
+
     /** Мина бьёт по трём случайным нераскрытым клеткам поля атакующего — как три выстрела владельца мины. */
     private void applyMinePenalty(Player attacker) {
         Player owner = attacker.opponent();
         Board board = boardOf(attacker);
         OpponentView view = viewOf(owner);
-        List<Cell> unrevealed = new ArrayList<>();
-        for (int x = 0; x < Board.SIZE; x++) {
-            for (int y = 0; y < Board.SIZE; y++) {
-                Cell cell = new Cell(x, y);
-                if (!view.didShot(cell)) {
-                    unrevealed.add(cell);
-                }
-            }
-        }
-        for (int i = 0; i < 3 && !unrevealed.isEmpty(); i++) {
-            Cell cell = unrevealed.remove(random.nextInt(unrevealed.size()));
+        for (Cell cell : randomUnshotCells(owner, 3)) {
             view.shoot(cell, board.shoot(cell));
         }
         if (board.allSunk()) {

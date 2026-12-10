@@ -1,16 +1,12 @@
 package org.example.battleship.console;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.Scanner;
 
-import org.example.battleship.Board;
 import org.example.battleship.Cell;
 import org.example.battleship.Game;
 import org.example.battleship.InvalidMoveException;
 import org.example.battleship.InvalidShotException;
-import org.example.battleship.OpponentView;
 
 /** Точка входа: разбирает аргументы (зерно, режим), собирает партию и ведёт игровой цикл. */
 public final class Main {
@@ -29,7 +25,7 @@ public final class Main {
             view.printTurn(current);
             view.printView(game.view(game.opponentPlayer()), game.view(current));
             if (isBot(current, mode)) {
-                botShoot(game, random, view);
+                botShoot(game, view);
             } else {
                 humanTurn(game, console, view);
             }
@@ -46,18 +42,8 @@ public final class Main {
         };
     }
 
-    private static void botShoot(Game game, Random random, ConsoleView view) {
-        OpponentView opponentView = game.view(game.currentPlayer());
-        List<Cell> unknown = new ArrayList<>();
-        for (int x = 0; x < Board.SIZE; x++) {
-            for (int y = 0; y < Board.SIZE; y++) {
-                Cell cell = new Cell(x, y);
-                if (!opponentView.didShot(cell)) {
-                    unknown.add(cell);
-                }
-            }
-        }
-        view.printResult(game.shoot(unknown.get(random.nextInt(unknown.size()))));
+    private static void botShoot(Game game, ConsoleView view) {
+        view.printResult(game.shoot(game.randomUnshotCell(game.currentPlayer())));
     }
 
     private static void humanTurn(Game game, ConsolePlayer console, ConsoleView view) {
