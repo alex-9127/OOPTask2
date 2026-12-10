@@ -1,4 +1,7 @@
-package org.example.battleship;
+package org.example.battleship.strategy;
+
+import org.example.battleship.Cell;
+import org.example.battleship.logic.Game;
 
 /** Стратегия стрельбы: выбирает клетку для выстрела текущей стороны. */
 public interface ShotStrategy {

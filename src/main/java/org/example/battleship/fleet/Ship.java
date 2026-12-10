@@ -1,8 +1,10 @@
-package org.example.battleship;
+package org.example.battleship.fleet;
 
 import java.util.List;
 import java.util.Objects;
 import java.util.stream.IntStream;
+
+import org.example.battleship.Cell;
 
 /** Корабль: прямая линия из 1–4 клеток от начальной в заданной ориентации. */
 public record Ship(Cell start, int length, Orientation orientation, boolean submarine) {

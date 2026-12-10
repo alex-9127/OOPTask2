@@ -1,4 +1,4 @@
-package org.example.battleship;
+package org.example.battleship.fleet;
 
 /** Нарушение правил расстановки флота. */
 public class InvalidPlacementException extends RuntimeException {

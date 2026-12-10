@@ -1,8 +1,12 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 import org.junit.jupiter.api.Test;
-
 import java.util.List;
+
+import org.example.battleship.Cell;
+import org.example.battleship.fleet.InvalidPlacementException;
+import org.example.battleship.fleet.Orientation;
+import org.example.battleship.fleet.Ship;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;

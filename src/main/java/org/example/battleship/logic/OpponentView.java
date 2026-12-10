@@ -1,9 +1,11 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+
+import org.example.battleship.Cell;
 
 /** Знание игрока о поле противника: только результаты выстрелов, без доступа к самому полю. */
 public class OpponentView {

@@ -1,9 +1,13 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
+
+import org.example.battleship.Cell;
+import org.example.battleship.fleet.InvalidPlacementException;
+import org.example.battleship.fleet.Ship;
 
 /** Поле 10×10 одного игрока: хранит корабли, запрещает выход за границы и касания кораблей. */
 public final class Board {

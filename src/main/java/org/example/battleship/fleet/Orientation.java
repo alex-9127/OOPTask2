@@ -1,4 +1,4 @@
-package org.example.battleship;
+package org.example.battleship.fleet;
 
 /** Направление корабля на поле. */
 public enum Orientation {

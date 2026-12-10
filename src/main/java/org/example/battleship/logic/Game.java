@@ -1,8 +1,12 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import org.example.battleship.Cell;
+import org.example.battleship.fleet.Fleet;
+import org.example.battleship.fleet.Ship;
 
 /** Судья партии: владеет полями и знаниями обоих игроков, ведёт ходы и определяет победителя. */
 public final class Game {

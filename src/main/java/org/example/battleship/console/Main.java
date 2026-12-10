@@ -4,11 +4,11 @@ import java.util.Random;
 import java.util.Scanner;
 
 import org.example.battleship.Cell;
-import org.example.battleship.Game;
-import org.example.battleship.InvalidMoveException;
-import org.example.battleship.InvalidShotException;
-import org.example.battleship.RandomStrategy;
-import org.example.battleship.ShotStrategy;
+import org.example.battleship.logic.Game;
+import org.example.battleship.logic.InvalidMoveException;
+import org.example.battleship.logic.InvalidShotException;
+import org.example.battleship.strategy.RandomStrategy;
+import org.example.battleship.strategy.ShotStrategy;
 
 /** Точка входа: разбирает аргументы (зерно, режим), собирает партию и ведёт игровой цикл. */
 public final class Main {

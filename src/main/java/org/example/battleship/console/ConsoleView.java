@@ -1,9 +1,9 @@
 package org.example.battleship.console;
 
-import org.example.battleship.Board;
-import org.example.battleship.Game;
-import org.example.battleship.OpponentView;
-import org.example.battleship.ShotResult;
+import org.example.battleship.logic.Board;
+import org.example.battleship.logic.Game;
+import org.example.battleship.logic.OpponentView;
+import org.example.battleship.logic.ShotResult;
 
 /** Слой вывода: печать состояния партии и сообщений. */
 public final class ConsoleView {

@@ -1,4 +1,4 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 /** Недопустимый выстрел: вне поля или в уже обстрелянную клетку. */
 public class InvalidShotException extends RuntimeException {

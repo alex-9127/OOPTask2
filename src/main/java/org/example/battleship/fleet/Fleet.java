@@ -1,8 +1,11 @@
-package org.example.battleship;
+package org.example.battleship.fleet;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
+
+import org.example.battleship.Cell;
+import org.example.battleship.logic.Board;
 
 /** Состав флота и случайная расстановка полного флота по правилам поля. */
 public final class Fleet {

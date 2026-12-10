@@ -1,9 +1,12 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
-import org.example.battleship.Game.Player;
 import org.junit.jupiter.api.Test;
-
 import java.util.Random;
+
+import org.example.battleship.Cell;
+import org.example.battleship.fleet.Orientation;
+import org.example.battleship.fleet.Ship;
+import org.example.battleship.logic.Game.Player;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;

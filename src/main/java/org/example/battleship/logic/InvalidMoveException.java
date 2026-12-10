@@ -1,4 +1,4 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 /** Недопустимый ход подлодки. */
 public class InvalidMoveException extends RuntimeException {

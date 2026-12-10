@@ -1,4 +1,4 @@
-package org.example.battleship;
+package org.example.battleship.logic;
 
 /** Результат выстрела по полю: промах, попадание или потопление корабля. */
 public enum ShotResult {
