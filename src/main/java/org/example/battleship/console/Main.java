@@ -7,6 +7,8 @@ import org.example.battleship.Cell;
 import org.example.battleship.Game;
 import org.example.battleship.InvalidMoveException;
 import org.example.battleship.InvalidShotException;
+import org.example.battleship.RandomStrategy;
+import org.example.battleship.ShotStrategy;
 
 /** Точка входа: разбирает аргументы (зерно, режим), собирает партию и ведёт игровой цикл. */
 public final class Main {
@@ -20,12 +22,13 @@ public final class Main {
         game.placeRandomFleet(Game.Player.SECOND);
         ConsoleView view = new ConsoleView();
         ConsolePlayer console = new ConsolePlayer(new Scanner(System.in));
+        ShotStrategy strategy = new RandomStrategy();
         while (!game.isOver()) {
             Game.Player current = game.currentPlayer();
             view.printTurn(current);
             view.printView(game.view(game.opponentPlayer()), game.view(current));
             if (isBot(current, mode)) {
-                botShoot(game, view);
+                botShoot(game, strategy, view);
             } else {
                 humanTurn(game, console, view);
             }
@@ -42,8 +45,8 @@ public final class Main {
         };
     }
 
-    private static void botShoot(Game game, ConsoleView view) {
-        view.printResult(game.shoot(game.randomUnshotCell(game.currentPlayer())));
+    private static void botShoot(Game game, ShotStrategy strategy, ConsoleView view) {
+        view.printResult(game.shoot(strategy.nextShot(game)));
     }
 
     private static void humanTurn(Game game, ConsolePlayer console, ConsoleView view) {
