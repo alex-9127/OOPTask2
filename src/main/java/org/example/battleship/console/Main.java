@@ -18,10 +18,15 @@ public final class Main {
         Random random = args.length > 0 ? new Random(Long.parseLong(args[0])) : new Random();
         String mode = args.length > 1 ? args[1] : "bot";
         Game game = new Game(random);
-        game.placeRandomFleet(Game.Player.FIRST);
-        game.placeRandomFleet(Game.Player.SECOND);
         ConsoleView view = new ConsoleView();
         ConsolePlayer console = new ConsolePlayer(new Scanner(System.in));
+        for (Game.Player player : Game.Player.values()) {
+            if (isBot(player, mode)) {
+                game.placeRandomFleet(player);
+            } else {
+                ConsolePlacement.place(game, player, console, view);
+            }
+        }
         ShotStrategy strategy = new RandomStrategy();
         while (!game.isOver()) {
             Game.Player current = game.currentPlayer();

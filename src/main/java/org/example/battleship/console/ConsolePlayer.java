@@ -3,6 +3,7 @@ package org.example.battleship.console;
 import java.util.Scanner;
 
 import org.example.battleship.Cell;
+import org.example.battleship.fleet.Orientation;
 
 /** Ввод человека за консолью: выбор действия и координат. */
 public final class ConsolePlayer {
@@ -37,6 +38,7 @@ public final class ConsolePlayer {
                     System.out.println("Введите координаты, которые хотите проверить на мины.");
                     System.out.println("Прибор проверит указанную клетку и 4 соседние по стороне клетки:");
                 }
+                case "place" -> System.out.println("...");
             }
             String[] parts = scanner.nextLine().trim().split("\\s+");
             if (parts.length == 2) {
@@ -46,6 +48,21 @@ public final class ConsolePlayer {
                 }
             }
             System.out.println("Некорректные координаты; попробуйте ещё раз:");
+        }
+    }
+
+    /** Спрашивает ориентацию корабля: h или v, повторяет запрос до корректного ввода. */
+    public Orientation askOrientation() {
+        while (true) {
+            System.out.println("Введите ориентацию корабля (h - горизонтально, v - вертикально)");
+            String input = scanner.nextLine().trim();
+            if (input.equals("h")) {
+                return Orientation.HORIZONTAL;
+            }
+            if (input.equals("v")) {
+                return Orientation.VERTICAL;
+            }
+            System.out.println("Неверная ориентация - нужно ввести h или v");
         }
     }
 }

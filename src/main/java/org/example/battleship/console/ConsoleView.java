@@ -74,6 +74,16 @@ public final class ConsoleView {
         System.out.println(message);
     }
 
+    /** Печатает, какой корабль расставляется: длина и признак подлодки. */
+    public void printPlaceShip(int length, boolean submarine) {
+        System.out.println("Расставляем " + length + "-палубный корабль" + (submarine ? " (подлодка)" : ""));
+    }
+
+    /** Печатает, что расставляется мина с указанным номером. */
+    public void printPlaceMine(int number) {
+        System.out.println("Расставляем мину " + number);
+    }
+
     /** Печатает победителя партии. */
     public void printWinner(Game.Player winner) {
         System.out.println(
