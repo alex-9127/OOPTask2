@@ -1,8 +1,12 @@
 package org.example.battleship.logic;
 
+import java.util.ArrayList;
+import java.util.List;
+
 import org.junit.jupiter.api.Test;
 
 import org.example.battleship.Cell;
+import org.example.battleship.fleet.Fleet;
 import org.example.battleship.fleet.Orientation;
 import org.example.battleship.fleet.Ship;
 
@@ -131,5 +135,48 @@ class OpponentViewTest {
         fire(3, 2);
         assertEquals(ShotResult.HIT, at(7, 7));
         assertFalse(view.didShot(new Cell(8, 7)));
+    }
+
+    @Test
+    void sunkShipsAreConnectedComponents() {
+        place(2, 2, 3, Orientation.HORIZONTAL);
+        place(7, 7, 1, Orientation.HORIZONTAL);
+        fire(2, 2);
+        fire(3, 2);
+        fire(4, 2);
+        fire(7, 7);
+        assertEquals(List.of(1, 3), view.sunkShips().stream().map(List::size).sorted().toList());
+    }
+
+    @Test
+    void woundedShipsAreHitComponents() {
+        place(2, 2, 3, Orientation.HORIZONTAL);
+        place(7, 7, 2, Orientation.HORIZONTAL);
+        fire(2, 2);
+        fire(3, 2);
+        fire(7, 7);
+        assertEquals(List.of(1, 2), view.woundedShips().stream().map(List::size).sorted().toList());
+    }
+
+    @Test
+    void remainingLengthsSubtractSunkShips() {
+        assertEquals(Fleet.STANDARD, view.remainingLengths());
+        place(2, 2, 3, Orientation.HORIZONTAL);
+        place(7, 7, 1, Orientation.HORIZONTAL);
+        fire(2, 2);
+        fire(3, 2);
+        fire(4, 2);
+        fire(7, 7);
+        List<Integer> expected = new ArrayList<>(Fleet.STANDARD);
+        expected.remove(Integer.valueOf(3));
+        expected.remove(Integer.valueOf(1));
+        assertEquals(expected, view.remainingLengths());
+    }
+
+    @Test
+    void componentsUseSideAdjacencyNotDiagonal() {
+        view.shoot(new Cell(2, 2), ShotResult.SUNK);
+        view.shoot(new Cell(3, 3), ShotResult.SUNK);
+        assertEquals(2, view.sunkShips().size());
     }
 }

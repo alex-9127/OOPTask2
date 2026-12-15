@@ -1,11 +1,16 @@
 package org.example.battleship.logic;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.Deque;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import org.example.battleship.Cell;
+import org.example.battleship.fleet.Fleet;
 
 /** Знание игрока о поле противника: только результаты выстрелов, без доступа к самому полю. */
 public class OpponentView {
@@ -71,5 +76,52 @@ public class OpponentView {
     /** Результат по клетке или null, если клетка ещё не известна. */
     public ShotResult getShotResult(int x, int y) {
         return shotResultMap.get(new Cell(x, y));
+    }
+
+    /** Потопленные корабли: связные компоненты SUNK-клеток по сторонам; корабли не касаются, поэтому компонент = корабль. */
+    public List<List<Cell>> sunkShips() {
+        return components(ShotResult.SUNK);
+    }
+
+    /** Раненые корабли: связные компоненты HIT-клеток по сторонам. */
+    public List<List<Cell>> woundedShips() {
+        return components(ShotResult.HIT);
+    }
+
+    /** Длины ещё не потопленных кораблей, исходя из классического состава Fleet.STANDARD. */
+    public List<Integer> remainingLengths() {
+        List<Integer> remaining = new ArrayList<>(Fleet.STANDARD);
+        for (List<Cell> ship : sunkShips()) {
+            remaining.remove(Integer.valueOf(ship.size()));
+        }
+        return remaining;
+    }
+
+    private List<List<Cell>> components(ShotResult target) {
+        Set<Cell> visited = new HashSet<>();
+        List<List<Cell>> groups = new ArrayList<>();
+        for (Cell start : shotResultMap.keySet()) {
+            if (shotResultMap.get(start) != target || !visited.add(start)) {
+                continue;
+            }
+            List<Cell> group = new ArrayList<>();
+            Deque<Cell> stack = new ArrayDeque<>();
+            stack.push(start);
+            while (!stack.isEmpty()) {
+                Cell cell = stack.pop();
+                group.add(cell);
+                for (Cell next : List.of(
+                        new Cell(cell.x() + 1, cell.y()),
+                        new Cell(cell.x() - 1, cell.y()),
+                        new Cell(cell.x(), cell.y() + 1),
+                        new Cell(cell.x(), cell.y() - 1))) {
+                    if (shotResultMap.get(next) == target && visited.add(next)) {
+                        stack.push(next);
+                    }
+                }
+            }
+            groups.add(group);
+        }
+        return groups;
     }
 }
