@@ -22,6 +22,17 @@ public final class Game {
         }
     }
 
+    /** Тип действия в журнале. */
+    public enum Kind {
+        SHOOT,
+        MOVE,
+        SWEEP
+    }
+
+    /** Запись журнала: кто, что, куда; результат выстрела или null для хода и траления. */
+    public record Action(Player player, Kind kind, Cell cell, ShotResult result) {
+    }
+
     private final Board firstBoard = new Board();
     private final Board secondBoard = new Board();
     private final OpponentView firstView = new OpponentView();
@@ -30,6 +41,7 @@ public final class Game {
     private Player current = Player.FIRST;
     private Player winner;
     private final Random random;
+    private final List<Action> journal = new ArrayList<>();
 
     /** Партия со случайным генератором (без задаваемого зерна). */
     public Game() {
@@ -62,6 +74,7 @@ public final class Game {
             throw new IllegalStateException("Игра окончена");
         }
         boardOf(current).moveSubmarine(to);
+        journal.add(new Action(current, Kind.MOVE, to, null));
         current = current.opponent();
     }
 
@@ -82,6 +95,7 @@ public final class Game {
                 view.shoot(cell, ShotResult.NO_MINE);
             }
         }
+        journal.add(new Action(current, Kind.SWEEP, center, null));
         current = current.opponent();
     }
 
@@ -99,6 +113,7 @@ public final class Game {
         if (isOver()) {
             throw new IllegalStateException("Игра окончена");
         }
+        Player actor = current;
         Board target = boardOf(current.opponent());
         ShotResult result = target.shoot(cell);
         viewOf(current).shoot(cell, result);
@@ -112,6 +127,7 @@ public final class Game {
         } else if (result == ShotResult.MISS) {
             current = current.opponent();
         }
+        journal.add(new Action(actor, Kind.SHOOT, cell, result));
         return result;
     }
 
@@ -138,6 +154,11 @@ public final class Game {
     /** Победитель или null, если партия не завершена. */
     public Player winner() {
         return winner;
+    }
+
+    /** Журнал действий партии в порядке совершения; список неизменяемый. */
+    public List<Action> journal() {
+        return List.copyOf(journal);
     }
 
     /** Случайная клетка, по которой указанная сторона ещё не стреляла, или null, если таких не осталось. */

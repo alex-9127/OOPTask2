@@ -38,7 +38,7 @@ public final class ConsolePlayer {
                     System.out.println("Введите координаты, которые хотите проверить на мины.");
                     System.out.println("Прибор проверит указанную клетку и 4 соседние по стороне клетки:");
                 }
-                case "place" -> System.out.println("...");
+                case "place" -> System.out.println("Введите координаты левой верхней клетки корабля или клетки мины.");
             }
             String[] parts = scanner.nextLine().trim().split("\\s+");
             if (parts.length == 2) {
