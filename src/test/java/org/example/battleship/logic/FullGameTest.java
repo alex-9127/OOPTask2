@@ -1,7 +1,6 @@
 package org.example.battleship.logic;
 
 import org.junit.jupiter.api.Test;
-import java.util.Random;
 
 import org.example.battleship.Cell;
 import org.example.battleship.fleet.Orientation;
@@ -39,7 +38,7 @@ class FullGameTest {
 
     @Test
     void submarineCountsForVictoryMinesDoNot() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.place(Player.SECOND, new Ship(new Cell(9, 9), 1, Orientation.HORIZONTAL, true));
         game.placeMine(Player.SECOND, new Cell(0, 0));
         game.place(Player.FIRST, new Ship(new Cell(5, 5), 1, Orientation.HORIZONTAL));
@@ -50,7 +49,7 @@ class FullGameTest {
 
     @Test
     void movedSubmarineOldCellBecomesMiss() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.place(Player.FIRST, new Ship(new Cell(5, 5), 1, Orientation.HORIZONTAL, true));
         game.place(Player.SECOND, new Ship(new Cell(9, 9), 1, Orientation.HORIZONTAL));
         game.moveSubmarine(new Cell(6, 5));
@@ -58,7 +57,7 @@ class FullGameTest {
     }
 
     private Game seededGame(long seed) {
-        Game game = new Game(new Random(seed));
+        Game game = new Game(seed);
         game.placeRandomFleet(Player.FIRST);
         game.placeRandomFleet(Player.SECOND);
         return game;

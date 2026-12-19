@@ -16,8 +16,8 @@ public final class Match {
     }
 
     /** Играет партию до победы: стратегии ходят по очереди, посев задаёт расстановку и все случайные события. */
-    public static Result play(ShotStrategy first, ShotStrategy second, Random random) {
-        Game game = new Game(random);
+    public static Result play(ShotStrategy first, ShotStrategy second, long seed) {
+        Game game = new Game(seed);
         game.placeRandomFleet(Player.FIRST);
         game.placeRandomFleet(Player.SECOND);
         int[] shots = new int[2];

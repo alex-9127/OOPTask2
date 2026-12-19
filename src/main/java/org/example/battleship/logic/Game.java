@@ -40,17 +40,20 @@ public final class Game {
 
     private Player current = Player.FIRST;
     private Player winner;
+
+    private final long rngSeed;
     private final Random random;
     private final List<Action> journal = new ArrayList<>();
 
-    /** Партия со случайным генератором (без задаваемого зерна). */
+    /** Партия без задаваемого зерна. */
     public Game() {
-        this(new Random());
+        this(new Random().nextLong());
     }
 
-    /** Партия с заданным генератором: один посев даёт одну партию. */
-    public Game(Random random) {
-        this.random = random;
+    /** Партия с заданным зерном для случайного генератора. */
+    public Game(long seed) {
+        this.rngSeed = seed;
+        this.random = new Random(seed);
     }
 
     /** Ставит корабль на поле указанной стороны. */
@@ -146,6 +149,11 @@ public final class Game {
         return viewOf(player);
     }
 
+    /** Зерно случайного генератора. */
+    public long seed() {
+        return rngSeed;
+    }
+
     /** Партия завершена. */
     public boolean isOver() {
         return winner != null;
@@ -164,7 +172,7 @@ public final class Game {
     /** Случайная клетка, по которой указанная сторона ещё не стреляла, или null, если таких не осталось. */
     public Cell randomUnshotCell(Player player) {
         List<Cell> cells = randomUnshotCells(player, 1);
-        return cells.isEmpty() ? null : cells.get(0);
+        return cells.isEmpty() ? null : cells.getFirst();
     }
 
     /** Выбор из одного снимка нераскрытых клеток: отметки, появившиеся между выстрелами, не влияют на выбор. */

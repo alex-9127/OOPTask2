@@ -15,9 +15,9 @@ public final class Main {
 
     /** Запуск: args[0] — зерно (необязательно), args[1] — режим bot (по умолчанию), bots или human. */
     public static void main(String[] args) {
-        Random random = args.length > 0 ? new Random(Long.parseLong(args[0])) : new Random();
+        long seed = args.length > 0 ? Long.parseLong(args[0]) : new Random().nextLong();
         String mode = args.length > 1 ? args[1] : "bot";
-        Game game = new Game(random);
+        Game game = new Game(seed);
         ConsoleView view = new ConsoleView();
         ConsolePlayer console = new ConsolePlayer(new Scanner(System.in));
         for (Game.Player player : Game.Player.values()) {

@@ -2,7 +2,6 @@ package org.example.battleship.strategy;
 
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
-import java.util.Random;
 
 import org.example.battleship.Cell;
 import org.example.battleship.logic.Game.Player;
@@ -45,7 +44,7 @@ class RandomStrategyTest {
     }
 
     private Game seededGame(long seed) {
-        Game game = new Game(new Random(seed));
+        Game game = new Game(seed);
         game.placeRandomFleet(Player.FIRST);
         game.placeRandomFleet(Player.SECOND);
         return game;

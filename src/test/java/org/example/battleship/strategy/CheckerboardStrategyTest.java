@@ -44,13 +44,13 @@ class CheckerboardStrategyTest {
 
     @Test
     void firstShotIsCorner() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         assertEquals(new Cell(0, 0), new CheckerboardStrategy().nextShot(game));
     }
 
     @Test
     void switchesToParityOneWhenParityZeroExhausted() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         OpponentView view = game.view(Player.FIRST);
         for (int x = 0; x < Board.SIZE; x++) {
             for (int y = 0; y < Board.SIZE; y++) {
@@ -63,7 +63,7 @@ class CheckerboardStrategyTest {
     }
 
     private Game seededGame(long seed) {
-        Game game = new Game(new Random(seed));
+        Game game = new Game(seed);
         game.placeRandomFleet(Player.FIRST);
         game.placeRandomFleet(Player.SECOND);
         return game;

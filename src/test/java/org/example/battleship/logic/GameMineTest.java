@@ -2,7 +2,6 @@ package org.example.battleship.logic;
 
 import org.junit.jupiter.api.Test;
 import java.util.HashSet;
-import java.util.Random;
 import java.util.Set;
 
 import org.example.battleship.Cell;
@@ -15,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 class GameMineTest {
 
     private Game gameWithMine(long seed) {
-        Game game = new Game(new Random(seed));
+        Game game = new Game(seed);
         game.place(Player.FIRST, new Ship(new Cell(0, 0), 4, Orientation.HORIZONTAL));
         game.place(Player.SECOND, new Ship(new Cell(9, 9), 1, Orientation.HORIZONTAL));
         game.placeMine(Player.SECOND, new Cell(5, 5));

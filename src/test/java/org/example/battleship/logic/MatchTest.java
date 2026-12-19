@@ -2,7 +2,6 @@ package org.example.battleship.logic;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Random;
 
 import org.example.battleship.Cell;
 import org.example.battleship.logic.Game.Player;
@@ -22,8 +21,8 @@ class MatchTest {
     @ParameterizedTest
     @ValueSource(longs = {1, 7, 42, 123, 999})
     void sameSeedGivesSameResult(long seed) {
-        Match.Result a = Match.play(new SmartStrategy(), new RandomStrategy(), new Random(seed));
-        Match.Result b = Match.play(new SmartStrategy(), new RandomStrategy(), new Random(seed));
+        Match.Result a = Match.play(new SmartStrategy(), new RandomStrategy(), seed);
+        Match.Result b = Match.play(new SmartStrategy(), new RandomStrategy(), seed);
         assertEquals(a, b);
     }
 
@@ -31,7 +30,7 @@ class MatchTest {
     void eachSideUsesItsOwnStrategy() {
         Recording first = new Recording();
         Recording second = new Recording();
-        Match.play(first, second, new Random(42));
+        Match.play(first, second, 42);
         assertFalse(first.calledFor.isEmpty());
         assertFalse(second.calledFor.isEmpty());
         assertTrue(first.calledFor.stream().allMatch(p -> p == Player.FIRST));
@@ -40,7 +39,7 @@ class MatchTest {
 
     @Test
     void winnerShotsAtLeastFleetCells() {
-        Match.Result result = Match.play(new SmartStrategy(), new SmartStrategy(), new Random(42));
+        Match.Result result = Match.play(new SmartStrategy(), new SmartStrategy(), 42);
         int winnerShots = result.winner() == Player.FIRST ? result.firstShots() : result.secondShots();
         assertTrue(winnerShots >= 20, "Победитель сделал " + winnerShots + " выстрелов");
         assertTrue(result.firstShots() + result.secondShots() <= 200);
@@ -50,7 +49,7 @@ class MatchTest {
     void smartWinsMoreAgainstRandom() {
         int smartWins = 0;
         for (long seed = 1000; seed < 1050; seed++) {
-            Match.Result result = Match.play(new SmartStrategy(), new RandomStrategy(), new Random(seed));
+            Match.Result result = Match.play(new SmartStrategy(), new RandomStrategy(), seed);
             if (result.winner() == Player.FIRST) {
                 smartWins++;
             }

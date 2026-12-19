@@ -12,7 +12,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
 import java.util.List;
-import java.util.Random;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -23,7 +22,7 @@ class SmartStrategyTest {
 
     @Test
     void finishesWoundedShipBeforeHunting() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.place(Player.SECOND, new Ship(new Cell(5, 5), 2, Orientation.HORIZONTAL));
         assertEquals(ShotResult.HIT, game.shoot(new Cell(5, 5)));
         Cell next = new SmartStrategy().nextShot(game);
@@ -33,7 +32,7 @@ class SmartStrategyTest {
 
     @Test
     void extendsWoundedLineAtBothEnds() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.place(Player.SECOND, new Ship(new Cell(3, 5), 4, Orientation.HORIZONTAL));
         assertEquals(ShotResult.HIT, game.shoot(new Cell(4, 5)));
         assertEquals(ShotResult.HIT, game.shoot(new Cell(5, 5)));
@@ -44,14 +43,14 @@ class SmartStrategyTest {
 
     @Test
     void huntSkipsParityWhileBigShipsRemain() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.view(Player.FIRST).shoot(new Cell(0, 0), ShotResult.MISS);
         assertEquals(new Cell(0, 2), new SmartStrategy().nextShot(game));
     }
 
     @Test
     void huntScansEveryCellWhenOnlySingleDeckRemain() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         OpponentView view = game.view(Player.FIRST);
         int[][] ships = {{0, 9, 4}, {6, 9, 3}, {0, 7, 3}, {6, 7, 2}, {0, 5, 2}, {6, 5, 2}};
         for (int[] ship : ships) {
@@ -83,7 +82,7 @@ class SmartStrategyTest {
     }
 
     private Game seededGame(long seed) {
-        Game game = new Game(new Random(seed));
+        Game game = new Game(seed);
         game.placeRandomFleet(Player.FIRST);
         game.placeRandomFleet(Player.SECOND);
         return game;

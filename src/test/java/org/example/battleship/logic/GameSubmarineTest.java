@@ -1,7 +1,6 @@
 package org.example.battleship.logic;
 
 import org.junit.jupiter.api.Test;
-import java.util.Random;
 
 import org.example.battleship.Cell;
 import org.example.battleship.fleet.Orientation;
@@ -15,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 class GameSubmarineTest {
 
     private Game gameWithSub() {
-        Game game = new Game(new Random(1));
+        Game game = new Game(1);
         game.place(Player.FIRST, new Ship(new Cell(5, 5), 1, Orientation.HORIZONTAL, true));
         game.place(Player.SECOND, new Ship(new Cell(9, 9), 1, Orientation.HORIZONTAL));
         return game;

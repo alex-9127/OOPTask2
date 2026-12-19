@@ -14,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class GameTest {
 
-    private final Game game = new Game();
+    private final Game game = new Game(42);
 
     private void place(Player player, int x, int y, int len, Orientation o) {
         game.place(player, new Ship(new Cell(x, y), len, o));
