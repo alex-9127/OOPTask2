@@ -52,6 +52,16 @@ class TournamentTest {
         assertTrue(row.firstWins() > 50, "Smart выиграл " + row.firstWins() + " из 100");
     }
 
+    @Test
+    void parallelMatchesSequential() {
+        List<ShotStrategy> strategies = List.of(new SmartStrategy(), new RandomStrategy(), new CheckerboardStrategy());
+        List<Row> sequential = Tournament.run(strategies, 50, 100, false);
+        for (int attempt = 0; attempt < 3; attempt++) {
+            assertEquals(sequential, Tournament.run(strategies, 50, 100, true),
+                    "Параллельный прогон разошёлся с последовательным на попытке " + attempt);
+        }
+    }
+
     private static Row findRow(List<Row> rows, String first, String second) {
         return rows.stream()
                 .filter(r -> r.first().equals(first) && r.second().equals(second))
