@@ -39,6 +39,7 @@ public final class Main {
             }
         }
         view.printWinner(game.winner());
+        view.printView(game.view(game.opponentPlayer()), game.view(game.currentPlayer()));
     }
 
     private static boolean isBot(Game.Player player, String mode) {
