@@ -1,5 +1,8 @@
 package org.example.battleship.console;
 
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Random;
 import java.util.Scanner;
 
@@ -7,6 +10,7 @@ import org.example.battleship.Cell;
 import org.example.battleship.logic.Game;
 import org.example.battleship.logic.InvalidMoveException;
 import org.example.battleship.logic.InvalidShotException;
+import org.example.battleship.save.GameSave;
 import org.example.battleship.strategy.RandomStrategy;
 import org.example.battleship.strategy.ShotStrategy;
 
@@ -40,6 +44,17 @@ public final class Main {
         }
         view.printWinner(game.winner());
         view.printView(game.view(game.opponentPlayer()), game.view(game.currentPlayer()));
+        if (mode.equals("bots")) {
+            String path = console.askSavePath();
+            if (!path.isEmpty()) {
+                try {
+                    Files.writeString(Path.of(path), GameSave.toJson(game, strategy, strategy));
+                    view.printSaved(path);
+                } catch (IOException | RuntimeException e) {
+                    view.printError(e.getMessage());
+                }
+            }
+        }
     }
 
     private static boolean isBot(Game.Player player, String mode) {

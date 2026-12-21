@@ -65,4 +65,16 @@ public final class ConsolePlayer {
             System.out.println("Неверная ориентация - нужно ввести h или v");
         }
     }
+
+    /** Спрашивает путь файла для сохранения партии. */
+    public String askSavePath() {
+        System.out.println("Введите путь файла для сохранения данной партии:");
+        return scanner.nextLine().trim();
+    }
+
+    /** Спрашивает путь файла для загрузки и повтора партии. */
+    public String askLoadPath() {
+        System.out.println("Введите путь файла, из которого требуется загрузить партию:");
+        return scanner.nextLine().trim();
+    }
 }
