@@ -13,6 +13,7 @@ import org.example.battleship.logic.InvalidShotException;
 import org.example.battleship.save.GameSave;
 import org.example.battleship.strategy.RandomStrategy;
 import org.example.battleship.strategy.ShotStrategy;
+import org.example.battleship.strategy.SmartStrategy;
 
 /** Точка входа: разбирает аргументы (зерно, режим), собирает партию и ведёт игровой цикл. */
 public final class Main {
@@ -31,7 +32,7 @@ public final class Main {
                 ConsolePlacement.place(game, player, console, view);
             }
         }
-        ShotStrategy strategy = new RandomStrategy();
+        ShotStrategy strategy = new SmartStrategy();
         while (!game.isOver()) {
             Game.Player current = game.currentPlayer();
             view.printTurn(current);
