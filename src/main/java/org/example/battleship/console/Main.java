@@ -11,17 +11,16 @@ import org.example.battleship.logic.Game;
 import org.example.battleship.logic.InvalidMoveException;
 import org.example.battleship.logic.InvalidShotException;
 import org.example.battleship.save.GameSave;
-import org.example.battleship.strategy.RandomStrategy;
 import org.example.battleship.strategy.ShotStrategy;
 import org.example.battleship.strategy.SmartStrategy;
 
-/** Точка входа: разбирает аргументы (зерно, режим), собирает партию и ведёт игровой цикл. */
+/** Точка входа: разбирает аргументы (режим, зерно), собирает партию и ведёт игровой цикл. */
 public final class Main {
 
-    /** Запуск: args[0] — зерно (необязательно), args[1] — режим bot (по умолчанию), bots или human. */
+    /** Запуск: args[0] — режим bot (по умолчанию), bots или human. args[1] — зерно (необязательно), */
     public static void main(String[] args) {
-        long seed = args.length > 0 ? Long.parseLong(args[0]) : new Random().nextLong();
-        String mode = args.length > 1 ? args[1] : "bot";
+        String mode = args.length > 0 ? args[0] : "bot";
+        long seed = args.length > 1 ? Long.parseLong(args[1]) : new Random().nextLong();
         Game game = new Game(seed);
         ConsoleView view = new ConsoleView();
         ConsolePlayer console = new ConsolePlayer(new Scanner(System.in));
